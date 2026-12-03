@@ -194,7 +194,19 @@ If `haytham-ctl` breaks or you suspect prompt-injection / compromise:
 
 ## 5. Verification
 
-### Negative Security Tests (Must ALL Fail)
+Run the automated Zero-Trust boundary gate after every OS update, wrapper change, or VM rebuild (and before capturing the `clean-base` VMware Golden Snapshot):
+
+```bash
+# Fast offline / pre-snapshot boundary gate (exits non-zero if any forbidden op succeeds)
+sudo /srv/haytham-homelab/scripts/control-node/verify-boundaries.sh
+
+# Full gate including live read-only ops-health-check (after Infisical & SSH keys are loaded)
+sudo /srv/haytham-homelab/scripts/control-node/verify-boundaries.sh --with-live
+```
+
+The script verifies `homelab-agent` group/home hygiene, vault/wrapper ownership, negative privilege & injection tests executed directly as UID `homelab-agent`, `haytham-agent-egress.service` + `iptables` `HAYTHAM_AGENT_OUT` kernel LAN drops, UFW default-deny policies, `dev.tty.legacy_tiocsti = 0`, and hardened `sshd -T` directives.
+
+### Manual Negative Security Checks (Reference)
 
 ```bash
 # As homelab-agent — secret & privilege boundary checks

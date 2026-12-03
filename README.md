@@ -23,7 +23,7 @@ Built on a **4-layer Zero-Trust Disposable Control Node** architecture with **Se
   - `hardening/` — Windows Defender Firewall VMnet8 lockdown (`harden-windows-firewall.ps1`) + Control Node UFW & kernel UID LAN-block (`harden-control-node-ufw.sh`).
   - `zone1/` — Out-of-band Zone 1 Infisical bootstrap (`bootstrap-infisical.sh`).
   - `proxmox/` — Hypervisor RBAC pools & `protection=1` lock/unlock (`harden-pve-rbac.sh`).
-  - `control-node/` — Disposable VM bootstrap (`bootstrap-control-node.sh`), OS privilege split (`setup-privilege-split.sh`), `age` recovery bundle (`ops-bundle.sh`), and audited wrappers (`wrappers/ops-*`).
+  - `control-node/` — Disposable VM bootstrap (`bootstrap-control-node.sh`), OS privilege split (`setup-privilege-split.sh`), `age` recovery bundle (`ops-bundle.sh`), automated boundary gate (`verify-boundaries.sh`), and audited wrappers (`wrappers/ops-*`).
   - `pull-homelab-backups.{bat,sh}` — Pull-only off-host backup sync (Windows inbox `ssh.exe`+`tar.exe` or Linux/WSL `rsync`) using a separate Windows-only SSH key.
 - `kb/` — Canonical Knowledge Base (architecture, ADRs, per-service specs, operational runbooks, troubleshooting).
 
