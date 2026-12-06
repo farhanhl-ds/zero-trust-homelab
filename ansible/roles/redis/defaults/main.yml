@@ -1,0 +1,6 @@
+---
+# Redis defaults — Zone 3 Core Infra (CT 133 @ 192.168.100.33, deferred).
+# Secret `vault_redis_password` injected at runtime from Zone 1 Infisical (/zone3).
+# kb/services/zone3-redis-133.md
+redis_conf: /etc/redis/redis.conf
+redis_password: "{{ vault_redis_password }}"

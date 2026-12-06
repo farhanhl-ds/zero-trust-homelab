@@ -1,0 +1,45 @@
+---
+- name: Create Homepage config directory
+  ansible.builtin.file:
+    path: "{{ homepage_data_dir }}/config"
+    state: directory
+    mode: "0755"
+
+- name: Deploy Homepage .env file (optional live widget secrets)
+  ansible.builtin.template:
+    src: env.j2
+    dest: "{{ homepage_data_dir }}/.env"
+    mode: "0600"
+  no_log: true
+  notify: restart homepage
+
+- name: Deploy Homepage compose file
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{ homepage_data_dir }}/docker-compose.yml"
+    mode: "0644"
+  notify: restart homepage
+
+- name: Manage Homepage layout and service definitions
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "{{ homepage_data_dir }}/config/{{ item }}"
+    mode: "0644"
+  loop:
+    - settings.yaml
+    - services.yaml
+
+- name: Seed Homepage personal config files (preserve user edits)
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "{{ homepage_data_dir }}/config/{{ item }}"
+    mode: "0644"
+    force: false
+  loop:
+    - bookmarks.yaml
+    - widgets.yaml
+
+- name: Bring Homepage up
+  community.docker.docker_compose_v2:
+    project_src: "{{ homepage_data_dir }}"
+    state: present

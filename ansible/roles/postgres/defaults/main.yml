@@ -1,0 +1,5 @@
+---
+# Postgres defaults — Zone 2 Protected Data (CT 122 @ 192.168.100.22, deferred).
+# Databases/users come from group_vars/zone2.yml; secrets injected from Zone 1 Infisical (/zone2).
+# kb/services/zone2-postgres-122.md
+postgres_packages: [postgresql, postgresql-contrib, python3-psycopg2, acl]

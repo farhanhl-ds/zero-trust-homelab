@@ -1,0 +1,63 @@
+---
+- Apps & Media:
+    - Immich:
+        icon: immich.png
+        href: https://immich.{{ homelab_domain }}
+        description: Photos & Videos (Zone 2 · CT 121 · .21)
+{% if homepage_immich_api_key | length > 0 %}
+        widget:
+          type: immich
+          url: http://192.168.100.21:2283
+          version: 2
+          key: "{% raw %}{{HOMEPAGE_VAR_IMMICH_API_KEY}}{% endraw %}"
+{% endif %}
+    - Vaultwarden:
+        icon: vaultwarden.png
+        href: https://vaultwarden.{{ homelab_domain }}
+        description: Password Manager (Zone 2 · CT 120 · .20)
+
+- Infrastructure & Security:
+    - Proxmox VE:
+        icon: proxmox.png
+        href: https://pve.{{ homelab_domain }}
+        description: Hypervisor (Zone 0 · .2)
+{% if homepage_proxmox_username | length > 0 and homepage_proxmox_password | length > 0 %}
+        widget:
+          type: proxmox
+          url: https://192.168.100.2:8006
+          username: "{% raw %}{{HOMEPAGE_VAR_PROXMOX_USERNAME}}{% endraw %}"
+          password: "{% raw %}{{HOMEPAGE_VAR_PROXMOX_PASSWORD}}{% endraw %}"
+          node: haytham
+          fields: ["lxc", "resources.cpu", "resources.mem"]
+{% endif %}
+    - Infisical:
+        icon: infisical.png
+        href: https://infisical.{{ homelab_domain }}
+        description: Secrets Manager (Zone 1 · CT 110 · .10)
+    - Pi-hole:
+        icon: pi-hole.png
+        href: https://pihole.{{ homelab_domain }}
+        description: DNS & Adblock (Zone 3 · CT 130 · .30)
+{% if homepage_pihole_api_key | length > 0 %}
+        widget:
+          type: pihole
+          url: http://192.168.100.30
+          version: 6
+          key: "{% raw %}{{HOMEPAGE_VAR_PIHOLE_API_KEY}}{% endraw %}"
+{% endif %}
+    - Nginx Proxy Manager:
+        icon: nginx-proxy-manager.png
+        href: https://npm.{{ homelab_domain }}
+        description: Reverse Proxy & SSL (Zone 3 · CT 131 · .31)
+
+- Monitoring & Admin Tools:
+    - Uptime Kuma:
+        icon: uptime-kuma.png
+        href: https://uptime.{{ homelab_domain }}
+        description: Service Monitoring (Zone 4 · CT 141 · .41)
+{% if homepage_uptimekuma_slug | length > 0 %}
+        widget:
+          type: uptimekuma
+          url: http://192.168.100.41:3001
+          slug: {{ homepage_uptimekuma_slug }}
+{% endif %}
